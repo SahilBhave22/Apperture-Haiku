@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rappt'ure n' Libations — Crack the Haiku · Apperture</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cinzel:wght@400;600;900&family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --gold:      #C9A84C;
+  --gold-l:    #E8C97A;
+  --gold-d:    #8B6914;
+  --gold-ll:   #F5DFA0;
+  --ink:       #F0D878;
+  --ink-dim:   rgba(240,216,120,0.72);
+  --ink-faint: rgba(240,216,120,0.35);
+  --navy:      #060F1C;
+  --vgreen:    #0D2B1E;
+  --vblue:     #0B1F3A;
+  --green:     #3D8A5E;
+  --green-l:   #6DBF8E;
+  --correct:   #3D8A5E;
+  --wrong:     #7A2020;
+}
+
+body {
+  min-height:100vh;
+  background: radial-gradient(ellipse at 30% 20%, #0a1a2e 0%, #050c14 60%, #020810 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  padding:40px 16px 60px; overflow-x:hidden;
+  color:var(--ink);
+}
+
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:999; opacity:0.35;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+.wrap { width:580px; max-width:96vw; animation:revealIn 1.6s ease-out forwards; }
+
+@keyframes revealIn {
+  from { opacity:0; transform:translateY(24px) scale(0.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes fadeDown {
+  from { opacity:0; transform:translateY(-12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── TOP BAND (matches invite) ── */
+.top-band {
+  background: #0D2318;
+  background-image: linear-gradient(135deg, #0D2B1E 0%, #0B1F3A 100%);
+  padding:12px 40px 10px; text-align:center;
+  border:1px solid rgba(201,168,76,0.4);
+  border-bottom:2px solid var(--gold);
+  margin-bottom:0;
+}
+
+.logo-row { display:flex; align-items:center; justify-content:center; gap:12px; }
+.logo-circle {
+  width:36px; height:36px; border-radius:50%;
+  border:1.5px solid rgba(201,168,76,0.5);
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(201,168,76,0.08); overflow:hidden; flex-shrink:0;
+}
+.logo-circle img { width:28px; height:28px; object-fit:contain; }
+.logo-divider { width:1px; height:28px; background:linear-gradient(to bottom,transparent,var(--gold),transparent); }
+.logo-name { font-family:'Cinzel',serif; font-size:0.9rem; font-weight:900; letter-spacing:0.22em; color:var(--gold-l); line-height:1; }
+.logo-sub  { font-family:'Cormorant Garamond',serif; font-size:0.5rem; letter-spacing:0.28em; color:rgba(232,201,122,0.5); text-transform:uppercase; margin-top:2px; }
+
+/* ── CARD WRAPPER ── */
+.card {
+  background:var(--navy);
+  border:1px solid rgba(201,168,76,0.4);
+  position:relative; overflow:hidden;
+  box-shadow:
+    0 0 0 7px #050c14,
+    0 0 0 9px rgba(201,168,76,0.28),
+    0 0 0 11px #050c14,
+    0 28px 70px rgba(0,5,20,0.95);
+  padding:28px 36px 32px;
+}
+
+/* corner ornaments */
+.corner { position:absolute; width:55px; height:55px; z-index:10; }
+.corner svg { width:100%; height:100%; }
+.corner.tl { top:8px; left:8px; }
+.corner.tr { top:8px; right:8px; transform:scaleX(-1); }
+.corner.bl { bottom:8px; left:8px; transform:scaleY(-1); }
+.corner.br { bottom:8px; right:8px; transform:scale(-1); }
+
+/* ── HEADER inside card ── */
+.quiz-header { text-align:center; margin-bottom:20px; animation:fadeDown 1s ease forwards; }
+
+.envelope-hint {
+  color:var(--gold); font-family:'IM Fell English',serif; font-style:italic;
+  font-size:0.72rem; letter-spacing:0.3em; margin-bottom:10px; opacity:0.55;
+}
+
+.quiz-title {
+  font-family:'Palatino Linotype','Book Antiqua',Palatino,serif;
+  font-size:2.6rem; font-weight:900; line-height:0.95;
+  color:var(--gold-l); text-transform:uppercase; letter-spacing:0.1em;
+  text-shadow:0 2px 20px rgba(201,168,76,0.25);
+  margin-bottom:6px;
+}
+
+.quiz-subtitle {
+  font-family:'IM Fell English',serif; font-style:italic;
+  font-size:0.82rem; color:var(--ink-dim); letter-spacing:0.06em;
+}
+
+.deco-rule {
+  display:flex; align-items:center; gap:10px; margin:12px 0;
+}
+.deco-rule .line { flex:1; height:1px; background:linear-gradient(to right,transparent,var(--gold-d),transparent); }
+.deco-rule .gem  { color:var(--gold); font-size:0.65rem; }
+
+/* ── HAIKU CARD ── */
+.haiku-card {
+  background: #0A1F12;
+  background-image: linear-gradient(135deg, rgba(13,43,30,0.95) 0%, rgba(9,21,38,0.95) 100%);
+  border-top:1px solid rgba(201,168,76,0.25);
+  border-bottom:1px solid rgba(201,168,76,0.25);
+  padding:14px 20px; text-align:center; margin-bottom:16px;
+  display:flex; align-items:center; gap:14px;
+}
+.haiku-deco { color:var(--gold); font-size:0.6rem; opacity:0.5; flex-shrink:0; }
+.haiku-lines { flex:1; }
+
+.haiku-line { font-family:'IM Fell English',serif; font-style:italic; font-size:0.9rem; line-height:1.8; letter-spacing:0.05em; transition:color 0.5s ease; }
+.haiku-line.unrevealed { color:var(--ink-faint); }
+.haiku-line.active     { color:var(--ink); }
+.haiku-line.revealed   { color:var(--gold-l); text-shadow:0 0 12px rgba(201,168,76,0.3); }
+
+/* ── PROGRESS ── */
+.progress-row { display:flex; gap:5px; justify-content:center; margin-bottom:16px; align-items:center; }
+.progress-pip {
+  width:18px; height:3px; border-radius:2px;
+  background:rgba(201,168,76,0.15); transition:background 0.4s ease;
+}
+.progress-pip.done   { background:var(--gold); }
+.progress-pip.active { background:rgba(201,168,76,0.5); }
+.pip-divider { color:rgba(201,168,76,0.3); font-size:0.65rem; line-height:1; align-self:center; margin:0 2px; }
+
+/* ── FEEDBACK ── */
+.feedback {
+  min-height:22px; text-align:center;
+  font-family:'IM Fell English',serif; font-style:italic;
+  font-size:0.82rem; letter-spacing:0.05em;
+  transition:opacity 0.3s; margin-bottom:8px;
+}
+.feedback.correct-msg { color:var(--green-l); }
+.feedback.wrong-msg   { color:rgba(255,140,120,0.8); }
+
+/* ── QUESTION CARD ── */
+.question-card {
+  background:linear-gradient(145deg, rgba(13,43,30,0.52), rgba(9,21,38,0.68));
+  border:1px solid rgba(201,168,76,0.22);
+  padding:18px 20px 16px; position:relative;
+  animation:fadeDown 0.4s ease forwards; margin-bottom:8px;
+}
+
+.question-card::before, .question-card::after {
+  content:''; position:absolute; width:8px; height:8px;
+  border-color:rgba(201,168,76,0.25); border-style:solid;
+}
+.question-card::before { top:5px; left:5px; border-width:1px 0 0 1px; }
+.question-card::after  { bottom:5px; right:5px; border-width:0 1px 1px 0; }
+
+.q-number {
+  font-family:'Cinzel',serif; font-size:0.44rem; letter-spacing:0.38em;
+  color:rgba(201,168,76,0.55); text-transform:uppercase; margin-bottom:6px; display:block;
+}
+
+.ispor-badge-sm {
+  display:inline-block; font-family:'Cinzel',serif; font-size:0.38rem;
+  letter-spacing:0.25em; color:var(--green-l);
+  border:1px solid rgba(61,138,94,0.35); padding:1px 5px;
+  vertical-align:middle; background:rgba(61,138,94,0.06);
+}
+
+.q-line-ref {
+  font-family:'IM Fell English',serif; font-style:italic;
+  font-size:0.82rem; color:rgba(201,168,76,0.65);
+  margin-bottom:10px; display:block;
+  border-left:2px solid rgba(201,168,76,0.25); padding-left:10px;
+}
+
+.q-text {
+  font-family:'Playfair Display',serif; font-size:1.0rem; font-weight:700;
+  color:var(--ink); line-height:1.4; margin-bottom:16px;
+}
+
+/* ── OPTIONS ── */
+.options { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+
+.option-btn {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(201,168,76,0.2);
+  color:var(--ink-dim);
+  font-family:'Cormorant Garamond',serif; font-size:0.88rem;
+  letter-spacing:0.03em; padding:10px 12px;
+  cursor:pointer; text-align:left; transition:all 0.2s; line-height:1.3;
+}
+.option-btn:hover:not(:disabled) {
+  background:rgba(201,168,76,0.08); border-color:rgba(201,168,76,0.45); color:var(--ink);
+}
+.option-btn.correct { background:rgba(42,92,63,0.35); border-color:var(--green-l); color:#8fffca; }
+.option-btn.wrong   { background:rgba(122,32,32,0.25); border-color:rgba(180,60,60,0.5); color:rgba(255,160,140,0.75); }
+.option-btn:disabled { cursor:default; }
+
+.option-letter { font-family:'Cinzel',serif; font-size:0.48rem; letter-spacing:0.25em; color:var(--gold); margin-right:7px; opacity:0.7; }
+
+/* ── PASSWORD REVEAL ── */
+.password-reveal {
+  display:none; text-align:center;
+  animation:revealIn 1s ease forwards;
+}
+
+.reveal-rule { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.reveal-rule .line { flex:1; height:1px; background:linear-gradient(to right,transparent,var(--gold-d),transparent); }
+
+.reveal-label {
+  font-family:'Cinzel',serif; font-size:0.5rem; letter-spacing:0.45em;
+  color:rgba(201,168,76,0.65); text-transform:uppercase; display:block; margin-bottom:12px;
+}
+
+.password-box {
+  display:inline-block;
+  background:rgba(13,43,30,0.5);
+  border:1px solid rgba(201,168,76,0.5);
+  padding:20px 44px; margin-bottom:14px; position:relative;
+}
+.password-box::before, .password-box::after {
+  content:'◆'; position:absolute; top:50%; transform:translateY(-50%);
+  color:var(--gold); font-size:0.65rem;
+}
+.password-box::before { left:-9px; }
+.password-box::after  { right:-9px; }
+
+.password-whisper {
+  font-family:'Cinzel',serif; font-size:0.44rem; letter-spacing:0.42em;
+  color:rgba(201,168,76,0.55); text-transform:uppercase; display:block; margin-bottom:6px;
+}
+.password-word {
+  font-family:'Palatino Linotype','Book Antiqua',Palatino,serif; font-size:1.8rem; font-weight:900;
+  color:var(--gold-l); display:block; letter-spacing:0.1em;
+  text-shadow:0 0 28px rgba(201,168,76,0.4), 0 0 60px rgba(201,168,76,0.15);
+}
+
+.reveal-instruction {
+  font-family:'IM Fell English',serif; font-style:italic;
+  font-size:0.78rem; color:var(--ink-dim); letter-spacing:0.05em; line-height:1.7;
+}
+
+/* ── VENUE FOOTER ── */
+.venue-footer {
+  margin-top:24px; text-align:center;
+  border-top:1px solid rgba(201,168,76,0.18); padding-top:14px;
+}
+.venue-name {
+  font-family:'Cinzel',serif; font-size:0.46rem; letter-spacing:0.38em;
+  color:rgba(201,168,76,0.45); text-transform:uppercase; display:block; margin-bottom:4px;
+}
+.venue-detail {
+  font-family:'IM Fell English',serif; font-style:italic;
+  font-size:0.72rem; color:var(--ink-faint);
+}
+
+.scroll-hint {
+  font-family:'Cinzel',serif; font-size:0.4rem; letter-spacing:0.35em;
+  color:rgba(201,168,76,0.25); text-align:center; margin-top:20px; text-transform:uppercase;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP BAND -->
+  <div class="top-band">
+    <div class="logo-row">
+      <div class="logo-circle">
+        <img src="data:image/png;base64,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" alt="Apperture">
+      </div>
+      <div class="logo-divider"></div>
+      <div>
+        <div class="logo-name">APPERTURE</div>
+        <div class="logo-sub">Focused Value</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+
+    <!-- corner ornaments -->
+    <div class="corner tl"><svg viewBox="0 0 55 55" fill="none"><path d="M2 2 L2 53" stroke="#8B6914" stroke-width="1"/><path d="M2 2 L53 2" stroke="#8B6914" stroke-width="1"/><path d="M8 8 L8 40 Q8 48 16 48 L48 48" stroke="#C9A84C" stroke-width="0.75" fill="none"/><circle cx="8" cy="8" r="2" fill="#C9A84C"/><path d="M8 20 Q16 12 22 8" stroke="#C9A84C" stroke-width="0.75" fill="none"/></svg></div>
+    <div class="corner tr"><svg viewBox="0 0 55 55" fill="none"><path d="M2 2 L2 53" stroke="#8B6914" stroke-width="1"/><path d="M2 2 L53 2" stroke="#8B6914" stroke-width="1"/><path d="M8 8 L8 40 Q8 48 16 48 L48 48" stroke="#C9A84C" stroke-width="0.75" fill="none"/><circle cx="8" cy="8" r="2" fill="#C9A84C"/><path d="M8 20 Q16 12 22 8" stroke="#C9A84C" stroke-width="0.75" fill="none"/></svg></div>
+    <div class="corner bl"><svg viewBox="0 0 55 55" fill="none"><path d="M2 2 L2 53" stroke="#8B6914" stroke-width="1"/><path d="M2 2 L53 2" stroke="#8B6914" stroke-width="1"/><path d="M8 8 L8 40 Q8 48 16 48 L48 48" stroke="#C9A84C" stroke-width="0.75" fill="none"/><circle cx="8" cy="8" r="2" fill="#C9A84C"/><path d="M8 20 Q16 12 22 8" stroke="#C9A84C" stroke-width="0.75" fill="none"/></svg></div>
+    <div class="corner br"><svg viewBox="0 0 55 55" fill="none"><path d="M2 2 L2 53" stroke="#8B6914" stroke-width="1"/><path d="M2 2 L53 2" stroke="#8B6914" stroke-width="1"/><path d="M8 8 L8 40 Q8 48 16 48 L48 48" stroke="#C9A84C" stroke-width="0.75" fill="none"/><circle cx="8" cy="8" r="2" fill="#C9A84C"/><path d="M8 20 Q16 12 22 8" stroke="#C9A84C" stroke-width="0.75" fill="none"/></svg></div>
+
+    <!-- HEADER -->
+    <div class="quiz-header">
+      <p class="envelope-hint">— The door opens only for those who solve it —</p>
+      <div class="quiz-title">Crack the Haiku</div>
+      <p class="quiz-subtitle">Nine riddles. Three lines. One password.</p>
+      <div class="deco-rule">
+        <div class="line"></div><div class="gem">◆</div><div class="line"></div>
+      </div>
+    </div>
+
+    <!-- HAIKU DISPLAY -->
+    <div class="haiku-card">
+      <div class="haiku-deco">✦</div>
+      <div class="haiku-lines">
+        <div class="haiku-line unrevealed" id="hl1">Evidence weighed —</div>
+        <div class="haiku-line unrevealed" id="hl2">tonight the only Value</div>
+        <div class="haiku-line unrevealed" id="hl3">is the final pour.</div>
+        <div style="font-family:'Cinzel',serif;font-size:0.34rem;letter-spacing:0.32em;color:rgba(201,168,76,0.38);text-transform:uppercase;margin-top:6px;">— Claudio</div>
+      </div>
+      <div class="haiku-deco">✦</div>
+    </div>
+
+    <!-- PROGRESS PIPS -->
+    <div class="progress-row">
+      <div class="progress-pip active" id="pip1"></div>
+      <div class="progress-pip" id="pip2"></div>
+      <div class="progress-pip" id="pip3"></div>
+      <div class="pip-divider">·</div>
+      <div class="progress-pip" id="pip4"></div>
+      <div class="progress-pip" id="pip5"></div>
+      <div class="progress-pip" id="pip6"></div>
+      <div class="pip-divider">·</div>
+      <div class="progress-pip" id="pip7"></div>
+      <div class="progress-pip" id="pip8"></div>
+      <div class="progress-pip" id="pip9"></div>
+      <div class="progress-pip" id="pip2"></div>
+      <div class="progress-pip" id="pip3"></div>
+      <div class="progress-pip" id="pip4"></div>
+      <div class="pip-divider">·</div>
+      <div class="progress-pip" id="pip5"></div>
+      <div class="progress-pip" id="pip6"></div>
+      <div class="progress-pip" id="pip7"></div>
+      <div class="progress-pip" id="pip8"></div>
+      <div class="pip-divider">·</div>
+      <div class="progress-pip" id="pip9"></div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="feedback" id="feedback"></div>
+
+    <!-- QUESTION AREA -->
+    <div id="quiz-area"></div>
+
+    <!-- PASSWORD REVEAL -->
+    <div class="password-reveal" id="password-reveal">
+      <div class="reveal-rule">
+        <div class="line"></div>
+        <div class="gem" style="color:var(--gold);font-size:0.65rem;">✦ ✦ ✦</div>
+        <div class="line"></div>
+      </div>
+      <span class="reveal-label">The haiku is solved. The door is open.</span>
+      <br>
+      <div class="password-box">
+        <span class="password-whisper">Tonight's Password</span>
+        <span class="password-word">"Focused Value"</span>
+      </div>
+      <span class="reveal-instruction">
+        Rappt'ure n' Libations · Monday 18th May · 9 PM<br>
+        The Franklin Mortgage &amp; Investment Co. · 1715 Rittenhouse Square · Philadelphia
+      </span>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- VENUE FOOTER -->
+  <div class="venue-footer">
+    <span class="venue-name">Rappt'ure n' Libations · Apperture Healthcare · Focused Value</span>
+    <span class="venue-detail">apperturehealth.com &nbsp;·&nbsp; thefranklinbar.com &nbsp;·&nbsp; By Invitation Only</span>
+  </div>
+
+  <p class="scroll-hint">· Scroll down if questions appear off-screen ·</p>
+
+</div>
+
+<script>
+const questions = [
+
+  // ── LINE 1: "Evidence weighed —" ── 3 ISPOR + 1 Apperture
+  {
+    lineIndex: 0,
+    lineRef: '"Evidence weighed —"',
+    question: 'ISPOR was founded in 1995. How many members did the Society have at its founding — and what is that figure today?',
+    options: [
+      'Began with 240 members; now nearly 18,000 in 100+ countries',
+      'Began with 1,200 members; now nearly 8,000 in 60 countries',
+      'Began with 80 members; now nearly 5,000 in 40 countries',
+      'Began with 500 members; now nearly 12,000 in 75 countries'
+    ],
+    correct: 0,
+    correctMsg: 'Correct. 240 founding members in 1995 — now 18,000 strong across 100+ countries.',
+    wrongMsg: 'Think smaller at founding, much larger today. 1995 was a modest beginning.'
+  },
+  {
+    lineIndex: 0,
+    lineRef: '"Evidence weighed —"',
+    question: 'ISPOR\'s flagship journal Value in Health was launched in which year, and when was it first MEDLINE-indexed?',
+    options: [
+      'Launched 1995; indexed in MEDLINE from inception',
+      'Launched 2003; indexed after its first Good Practices Report',
+      'Launched 1998; indexed in MEDLINE from 2001',
+      'Launched 2000; indexed in MEDLINE from 2005'
+    ],
+    correct: 2,
+    correctMsg: 'Right. Launched 1998, MEDLINE-indexed from 2001. Now ranked 5th of 124 Health Policy journals.',
+    wrongMsg: 'The journal predates MEDLINE indexing by a few years. Think late 1990s launch.'
+  },
+  {
+    lineIndex: 0,
+    lineRef: '"Evidence weighed —"',
+    question: 'The CHEERS guidelines — ISPOR\'s gold standard for reporting health economic evaluations — stand for what?',
+    options: [
+      'Comprehensive Health Evaluation and Evidence Reporting Standards',
+      'Consolidated Health Economic Evaluation Reporting Standards',
+      'Clinical and Health Economics Evidence Review System',
+      'Cost, Health, and Effectiveness Evaluation Reporting Schema'
+    ],
+    correct: 1,
+    correctMsg: 'Precisely — Consolidated Health Economic Evaluation Reporting Standards.',
+    wrongMsg: 'The word "Consolidated" is key. Think letter by letter.'
+  },
+
+  // ── LINE 2: "tonight the only Value" ── 3 ISPOR + 1 Apperture
+  {
+    lineIndex: 1,
+    lineRef: '"tonight the only Value"',
+    question: 'ISPOR\'s first-ever annual conference was held in 1996. Approximately how many attendees did it draw?',
+    options: [
+      'Approximately 1,400 attendees',
+      'Approximately 950 attendees',
+      'Approximately 382 attendees',
+      'Approximately 2,200 attendees'
+    ],
+    correct: 2,
+    correctMsg: '382 attendees at ISPOR\'s debut in 1996. A room that changed healthcare decision-making forever.',
+    wrongMsg: 'Start much smaller. The first conference was intimate by today\'s standards.'
+  },
+  {
+    lineIndex: 1,
+    lineRef: '"tonight the only Value"',
+    question: 'The QALY — a central measure in cost-effectiveness — combines two dimensions. Which pairing is correct?',
+    options: [
+      'Life expectancy and treatment adherence rate',
+      'Length of life and quality-of-life utility score',
+      'Drug efficacy and population health burden',
+      'Clinical response rate and patient-reported symptoms'
+    ],
+    correct: 1,
+    correctMsg: 'Correct. Quality-Adjusted Life Year = duration × utility. Simple to define; endlessly debated.',
+    wrongMsg: 'The clue is in the name: Quality-Adjusted Life Year. Two dimensions — time and wellbeing.'
+  },
+  {
+    lineIndex: 1,
+    lineRef: '"tonight the only Value"',
+    question: 'In what year did ISPOR found the Institute for Healthcare Transformation?',
+    options: [ '2019', '2022', '2018', '2025' ],
+    correct: 3,
+    correctMsg: 'Correct — established in 2025. A very recent development.',
+    wrongMsg: 'Think very recently. This is a brand-new ISPOR initiative.'
+  },
+
+  // ── LINE 3: "is the final pour." ── 3 ISPOR + 1 Apperture
+  {
+    lineIndex: 2,
+    lineRef: '"is the final pour."',
+    question: 'ISPOR\'s founding Executive Director served from 1995 to 2014. What was her name?',
+    options: [
+      'Dr. Sandra Archibald, RPh, PhD',
+      'Dr. Marilyn Dix Smith, RPh, PhD',
+      'Dr. Catherine Holloway, PharmD',
+      'Dr. Patricia Ruane, PhD'
+    ],
+    correct: 1,
+    correctMsg: 'Dr. Marilyn Dix Smith — ISPOR\'s founding CEO for nearly 20 years.',
+    wrongMsg: 'She held a pharmacy doctorate and ran ISPOR from 1995 through 2014.'
+  },
+  {
+    lineIndex: 2,
+    lineRef: '"is the final pour."',
+    question: 'ISPOR 2026\'s official conference theme ties HEOR to three pillars. Which combination is correct?',
+    options: [
+      'Innovation, Equity, and Evidence',
+      'Science, Policy, and Patient Access',
+      'Policy, Access, and Value',
+      'Affordability, Outcomes, and Reform'
+    ],
+    correct: 2,
+    correctMsg: '"HEOR at the Forefront of Policy, Access, and Value." The theme of this week\'s conference.',
+    wrongMsg: 'You walked past this on a banner today.'
+  },
+  {
+    lineIndex: 2,
+    lineRef: '"is the final pour."',
+    question: 'The Franklin Mortgage & Investment Co. was the largest alcohol syndicate of Prohibition. How many gallons did it distribute annually at its peak?',
+    options: [
+      'Around 30,000 gallons per year',
+      'Around 3 million gallons per year',
+      'Around 500,000 gallons per year',
+      'Around 12 million gallons per year'
+    ],
+    correct: 1,
+    correctMsg: 'Roughly 3 million gallons annually — industrial-scale bootlegging.',
+    wrongMsg: 'Think big. Philadelphia in the 1920s was not a modest operation.'
+  },
+];
+
+// Shuffle options while tracking correct answer
+questions.forEach(q => {
+  const opts = q.options.map((text, i) => ({ text, isCorrect: i === q.correct }));
+  for (let i = opts.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [opts[i], opts[j]] = [opts[j], opts[i]];
+  }
+  q.options = opts.map(o => o.text);
+  q.correct = opts.findIndex(o => o.isCorrect);
+});
+
+let current = 0;
+
+function renderQuestion(idx) {
+  const q = questions[idx];
+  const letters = ['A','B','C','D'];
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="question-card">
+      <span class="q-number">
+        Question ${idx+1} of ${questions.length} &nbsp;&middot;&nbsp; Line ${q.lineIndex+1} of the Haiku
+        '&nbsp;<span class="ispor-badge-sm">ISPOR</span>'
+      </span>
+      <span class="q-line-ref">${q.lineRef}</span>
+      <p class="q-text">${q.question}</p>
+      <div class="options">
+        ${q.options.map(function(opt,i){
+          return '<button class="option-btn" onclick="answer('+i+')">'
+            + '<span class="option-letter">'+letters[i]+'.</span>'+opt
+            + '</button>';
+        }).join('')}
+      </div>
+    </div>`;
+
+  // pips
+  document.querySelectorAll('.progress-pip').forEach((p,i) => {
+    p.classList.remove('active','done');
+    if (i < idx) p.classList.add('done');
+    if (i === idx) p.classList.add('active');
+  });
+
+  // haiku lines
+  [0,1,2].forEach(li => {
+    const el = document.getElementById(`hl${li+1}`);
+    const first = questions.findIndex(q2 => q2.lineIndex === li);
+    const last  = first + questions.filter(q2 => q2.lineIndex === li).length - 1;
+    el.className = 'haiku-line ' + (idx > last ? 'revealed' : idx >= first ? 'active' : 'unrevealed');
+  });
+
+  setFeedback('','');
+}
+
+function answer(chosen) {
+  const q = questions[current];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[chosen].classList.add(chosen === q.correct ? 'correct' : 'wrong');
+
+  if (chosen === q.correct) {
+    btns[q.correct].classList.add('correct');
+    setFeedback(q.correctMsg, 'correct-msg');
+    const pip = document.getElementById(`pip${current+1}`);
+    if (pip) { pip.classList.remove('active'); pip.classList.add('done'); }
+    current++;
+    if (current < questions.length) setTimeout(() => renderQuestion(current), 1500);
+    else setTimeout(showPassword, 1700);
+  } else {
+    btns[q.correct].classList.add('correct');
+    setFeedback(q.wrongMsg, 'wrong-msg');
+    setTimeout(() => {
+      btns.forEach(b => { b.disabled = false; b.classList.remove('wrong','correct'); });
+      setFeedback('Not quite — the door stays shut a moment longer.', 'wrong-msg');
+    }, 2200);
+  }
+}
+
+function setFeedback(msg, cls) {
+  const f = document.getElementById('feedback');
+  f.textContent = msg; f.className = `feedback ${cls}`;
+}
+
+function showPassword() {
+  document.getElementById('quiz-area').style.display = 'none';
+  setFeedback('','');
+  document.querySelectorAll('.progress-pip').forEach(p => { p.classList.remove('active'); p.classList.add('done'); });
+  [1,2,3].forEach(i => document.getElementById(`hl${i}`).className = 'haiku-line revealed');
+  const rev = document.getElementById('password-reveal');
+  rev.style.display = 'block';
+  rev.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+renderQuestion(0);
+</script>
+</body>
+</html>
